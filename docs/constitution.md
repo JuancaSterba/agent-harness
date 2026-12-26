@@ -7,5 +7,5 @@ Toda spec, plan y línea de código debe acatar estos principios:
 3. **Separación de responsabilidades:** lógica de negocio en funciones puras, desacoplada de interfaz y persistencia.
 4. **TDD estricto:** primero un test que falla, después el código mínimo. No se aceptan tests rotos.
 5. **Ramas protegidas:** nada entra directo a `main` ni a `develop`; todo pasa por PR validado.
-6. **Commits en 2 niveles:** `task:` por tarea y `feat: cumple RF-x` por requisito. Quien encarga cada tarea de `/sdd-implement` debe indicar explícitamente en el encargo cuándo esa tarea cierra un requisito, para que el implementador haga también el commit `feat: cumple RF-x` en la rama de feature (no alcanza con confiar en que el commit de squash del PR lo lleve).
+6. **Commits en 2 niveles:** `task:` por tarea y `feat: cumple RF-x` por requisito. El propio `/sdd-implement` determina el cierre automáticamente a partir de la asociación tarea-RF en `tasks.md`, y hace el commit `feat: cumple RF-x` en la rama de feature sin depender de que quien encarga la tarea lo mencione. Quien encarga puede igual indicarlo como refuerzo, pero ya no es obligatorio para que el commit se haga.
 7. **Contexto limpio:** lo terminado se borra de `tasks.md` y `docs/todo.md`; el historial vive en Git.
