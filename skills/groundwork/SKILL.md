@@ -18,14 +18,15 @@ Esta skill configura; no toca código de la aplicación ni implementa funcionali
 
 Averiguá en el repo, sin preguntar lo que se puede leer:
 
+- **Git inicializado:** confirmá esto primero, antes de cualquier otra comprobación de este paso, con `git rev-parse --is-inside-work-tree` (o un chequeo equivalente). Si no tiene Git, preguntale al usuario —con la herramienta de opciones del Paso 2 si está disponible ("Si tenés una herramienta de preguntas con opciones, usala")— si querés que la skill lo inicialice o si prefiere seguir sin Git; no asumas ninguna de las dos, y si no responde con claridad volvé a preguntar antes de seguir. Si elige inicializar, corré `git init`, confirmá con el usuario el nombre de la rama principal (proponé `main`) y creala, y si también quiere rama de integración creala desde esa rama principal con el nombre que confirme (proponé `develop`); si Git no está instalado o `git init` falla, informá el error concreto y frená ahí. Recién con esto resuelto seguís con el resto de este paso, incluido el caso de proyecto vacío de abajo.
 - **Contexto existente:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, constitución, memoria y backlog (en la raíz o en `docs/`, con cualquier combinación de mayúsculas), y `specs/`.
 - **Arnés existente:** `.agents/`, `.claude/`, `.opencode/`, con sus comandos y skills. También `opencode.json` u `opencode.jsonc`.
 - **Stack y comandos reales** de test, build y lint, sacados de manifiestos, CI o README. No los inventes: si no hay tests, decilo.
-- **Git:** `git status --short`, rama actual y `git branch -a`. Anotá los cambios previos sin commitear, incluidos los borrados: son del usuario, no los reviertas ni los mezcles.
-- **Rama de integración:** puede ser `dev`, `develop` u otra, o no existir (se integra directo a `main`). Se escribe en muchos archivos, así que definila antes de generar nada. Si hay dos candidatas, preguntá. No crees ramas de integración.
+- **Git:** si lo tiene, `git status --short`, rama actual y `git branch -a`. Anotá los cambios previos sin commitear, incluidos los borrados: son del usuario, no los reviertas ni los mezcles.
+- **Rama de integración:** puede ser `dev`, `develop` u otra, o no existir (se integra directo a `main`). Se escribe en muchos archivos, así que definila antes de generar nada. Si hay dos candidatas, preguntá. No crees ramas de integración, salvo la del bullet "Git inicializado" de arriba; si ahí ya quedó definida, no vuelvas a preguntar.
 - **Herramientas de IA:** qué indicios hay en el repo y qué CLIs están instaladas. Sirve para sugerir, no para decidir.
 
-En un proyecto vacío no hay qué auditar: preguntá qué problema resuelve, para quién, el stack y la rama de integración.
+En un proyecto vacío no hay qué auditar: preguntá qué problema resuelve, para quién, el stack y la rama de integración (salvo que ya hayan quedado definidos en el bullet "Git inicializado").
 
 ## Paso 2. Elegir las herramientas
 
@@ -44,7 +45,7 @@ Leé solo las referencias elegidas. Si la herramienta permite un modelo por rol,
 
 Mostrá una tabla corta con cada archivo y su acción (crear, fusionar, mover, sin cambios), más:
 
-- la rama de integración y los comandos detectados;
+- la rama de integración y los comandos detectados, o —si el repo sigue sin Git (Paso 1)— que la propuesta no incluye rama, commit ni Pull Request;
 - los módulos elegidos y, si corresponde, el modelo de cada rol;
 - cualquier contradicción entre las reglas existentes y las del estándar, para que decida el usuario.
 
@@ -76,6 +77,7 @@ Otros marcadores: `{{PROYECTO}}`, `{{DESCRIPCION}}`, `{{STACK}}`, `{{ESTRUCTURA}
 - **Mayúsculas:** en Windows y macOS, renombrá en dos pasos (`git mv docs/MEMORY.md docs/tmp.md` y `git mv docs/tmp.md docs/memory.md`), porque el sistema de archivos no distingue el cambio.
 - **Arnés existente:** los comandos, agentes y skills que ya haya en `.claude/`, `.opencode/` u otra carpeta se quedan donde están. Si alguno cumple la misma función que uno nuevo, mostralo en la propuesta.
 - **Comandos ya existentes con el mismo nombre:** comparalos y proponé el cambio; no los pises.
+- **Sin Git:** no generes la sección `## Git` en `AGENTS.md` ni propongas rama, commit o Pull Request en el Paso 6. Documentá la limitación con una nota breve en la sección `## Contexto` del `AGENTS.md` generado, por ejemplo: "Git: no inicializado en este repo; no hay ramas, commits ni PR hasta que se inicialice (Paso 1 de `SKILL.md`)."
 - **Sin rama de integración:** quitá la promoción entre ramas y usá la principal como base de los PR.
 - **Sin specs de muestra ni carpetas de código vacías.** Ensucian el repo y confunden a los agentes.
 
@@ -98,6 +100,6 @@ La excepción son `CLAUDE.md` y `GEMINI.md`, cuando la herramienta elegida los n
 
 Informá qué se creó, fusionó y movió, qué se verificó y qué no. Después:
 
-- **Commit:** proponé una rama `chore/setup-sdd` y `chore: configura flujo SDD`, con los archivos nombrados uno por uno. No uses `git add -A`, que arrastraría los cambios previos. Commiteá solo si el usuario lo pide.
+- **Commit:** si el repo tiene Git, proponé una rama `chore/setup-sdd` y `chore: configura flujo SDD`, con los archivos nombrados uno por uno. No uses `git add -A`, que arrastraría los cambios previos. Commiteá solo si el usuario lo pide. Si el repo sigue sin Git (Paso 1), no propongas ninguna rama ni commit: los archivos ya quedaron escritos, y el usuario decide cómo versionarlos.
 - **Protección de ramas:** avisá que las reglas en `AGENTS.md` orientan a la IA pero no bloquean nada. El bloqueo real (exigir PR, prohibir push directo) se activa en GitHub o GitLab.
 - **Primer uso:** reiniciar la herramienta y empezar con `/sdd-spec 001-nombre "objetivo"`, o con el pedido equivalente del modo universal.
