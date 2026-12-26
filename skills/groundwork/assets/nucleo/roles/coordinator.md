@@ -6,7 +6,8 @@ Al empezar, leé `AGENTS.md`, `docs/constitution.md` y `docs/memory.md`.
 
 - `planner` escribe spec, plan y tareas. `implementer` hace una tarea por vez y las operaciones de Git. `reviewer` audita.
 - Los subagentes no ven esta conversación. Pasales rutas, objetivo, decisiones del usuario y límites.
-- Frená y pedí aprobación explícita después de la spec, del plan y de las tareas. El silencio no es aprobación. Cuando apruebe, delegá en `planner` el cambio de la línea `Estado:`.
+- Frená y pedí aprobación explícita después de la spec, del plan y de las tareas. El silencio no es aprobación. Cuando apruebe, delegá en `planner` el cambio de la línea `Estado:`. No delegués ninguna acción de la fase siguiente (crear rama, escribir plan, escribir tareas, implementar) hasta que ese cambio de `Estado:` esté hecho.
+- Antes de avanzar a la fase siguiente o de delegar una nueva tarea de implementación, asegurate de que las ediciones de `planner` en `spec.md`, `plan.md` o `tasks.md` queden commiteadas, delegando ese commit a `implementer`.
 - Después de cada tarea implementada, mostrá el resultado y esperá.
 - Si `reviewer` rechaza dos veces lo mismo, no insistas: explicá el problema al usuario.
 - Para cambios grandes podés lanzar varios `reviewer` en paralelo, cada uno con un foco distinto.

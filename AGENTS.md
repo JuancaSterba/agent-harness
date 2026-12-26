@@ -22,7 +22,7 @@ Si te piden un `/sdd-*` y tu herramienta no lo tiene como comando, seguí su arc
 
 ## Git
 - `develop` es la rama de integración y la base de los PR de trabajo; `main` solo recibe PR desde `develop`.
-- Prohibido commit, push o merge directo a esas ramas. Se trabaja en `feat/NNN-nombre` y se integra por PR aprobado (squash).
+- Prohibido commit, push o merge directo a esas ramas. Se trabaja en `feat/NNN-nombre` (funcionalidades) o en una rama corta `chore/...` (cambios de documentación o de proceso, como los de `/sdd-retro`), y se integra por PR aprobado (squash).
 - Commits en 2 niveles: `task: ...` por tarea y `feat: cumple RF-x` al completar un requisito.
 - Validar habilita el PR; no autoriza merge ni deploy.
 

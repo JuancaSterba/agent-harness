@@ -8,4 +8,5 @@ Funcionalidad: `specs/NNN-nombre/`
 2. Eliminá de `docs/todo.md` lo resuelto.
 3. Si cambió el stack o un comando, actualizá `AGENTS.md`.
 4. Si hace falta cambiar `docs/constitution.md`, proponé el texto y esperá aprobación.
-5. No modifiques código fuente.
+5. Commiteá estos cambios en una rama corta `chore/...`, distinta de la rama de integración y de la principal, e integralos por PR aprobado, nunca directo en esas ramas.
+6. No modifiques código fuente.

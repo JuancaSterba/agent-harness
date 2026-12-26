@@ -64,6 +64,8 @@ Las plantillas están en `assets/`. Copialas, reemplazá los `{{MARCADORES}}` y 
 
 Después aplicá cada módulo según su referencia. Los adaptadores de comandos salen de una sola plantilla por herramienta: generá uno por cada archivo de `.agents/commands/`, con `{{COMANDO}}` (su nombre sin extensión) y `{{DESCRIPCION_COMANDO}}` (su primera frase).
 
+Antes de definir el valor de cada marcador, revisá cómo la plantilla ya lo usa en su contexto inmediato (por ejemplo, si ya está entre comillas invertidas o seguido de una frase fija que la plantilla agrega después), para que el valor elegido no anide comillas invertidas rotas ni repita esa frase.
+
 Otros marcadores: `{{PROYECTO}}`, `{{DESCRIPCION}}`, `{{STACK}}`, `{{ESTRUCTURA}}`, `{{CMD_TESTS}}`, `{{CMD_BUILD}}`, `{{RAMA_INTEGRACION}}`, `{{RAMA_PRINCIPAL}}`, `{{FECHA}}` y `{{MODELO_COORDINATOR}}`, `{{MODELO_PLANNER}}`, `{{MODELO_IMPLEMENTER}}`, `{{MODELO_REVIEWER}}`.
 
 ### Reglas de fusión
