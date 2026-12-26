@@ -48,3 +48,7 @@ skills/groundwork/
 ```
 
 Para sumar una herramienta: creá su carpeta en `assets/`, documentala en `references/` y agregala a la tabla del paso 2 de `SKILL.md`.
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE).
