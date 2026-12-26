@@ -1,5 +1,5 @@
 ---
-name: groundwork
+name: agent-harness
 description: Prepara un repositorio, nuevo o existente, para trabajar con Spec-Driven Development (SDD) y agentes de IA, sin romper lo que ya hay. Crea o fusiona AGENTS.md, docs/constitution.md, docs/memory.md, docs/todo.md, los comandos /sdd-* y los roles planner, implementer y reviewer, y los adapta a las IA que elija el usuario (Claude Code, OpenCode, Gemini CLI, Copilot u otra). Usala siempre que el usuario pida inicializar un proyecto con IA, configurar SDD, armar o adaptar AGENTS.md, montar el arnés o los guardarraíles, configurar Claude Code u OpenCode multiagente, ordenar los markdown de la raíz o aplicar el manual de inicialización, aunque no diga "SDD". No la uses para programar una funcionalidad en un repo que ya tiene el flujo montado; ahí van los comandos /sdd-*.
 ---
 

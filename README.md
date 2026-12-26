@@ -1,4 +1,4 @@
-# groundwork
+# agent-harness
 
 Skill para preparar un repositorio, nuevo o existente, para trabajar con Spec-Driven Development (SDD) y agentes de IA, sin romper lo que ya hay.
 
@@ -19,10 +19,10 @@ Audita el repo, pregunta con qué IA vas a trabajar, muestra los cambios y esper
 ## Instalación
 
 ```bash
-npx skills add JuancaSterba/groundwork
+npx skills add JuancaSterba/agent-harness
 ```
 
-También podés copiar `skills/groundwork/` a la carpeta de skills de tu herramienta (por ejemplo, `~/.claude/skills/` en Claude Code).
+También podés copiar `skills/agent-harness/` a la carpeta de skills de tu herramienta (por ejemplo, `~/.claude/skills/` en Claude Code).
 
 ## Uso
 
@@ -39,7 +39,7 @@ La spec, el plan y las tareas necesitan aprobación humana. Validar no autoriza 
 ## Estructura
 
 ```
-skills/groundwork/
+skills/agent-harness/
 ├── SKILL.md       # Flujo de la inicialización
 ├── references/    # Guía de cada herramienta
 └── assets/

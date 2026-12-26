@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-`groundwork` is a single Claude Code **skill** (`skills/groundwork/`), distributed via `npx skills add JuancaSterba/groundwork`. It does not contain an application — there is no build, lint, or test command, and no package manifest. The skill's job is to initialize *other* repositories for Spec-Driven Development (SDD) with AI agents, adapted to whichever AI tool(s) the target repo's user picks (Claude Code, OpenCode, Gemini CLI, Copilot, or a tool-agnostic "universal mode").
+`agent-harness` is a single Claude Code **skill** (`skills/agent-harness/`), distributed via `npx skills add JuancaSterba/agent-harness`. It does not contain an application — there is no build, lint, or test command, and no package manifest. The skill's job is to initialize *other* repositories for Spec-Driven Development (SDD) with AI agents, adapted to whichever AI tool(s) the target repo's user picks (Claude Code, OpenCode, Gemini CLI, Copilot, or a tool-agnostic "universal mode").
 
 All skill content (instructions, templates, docs) is written in **Spanish** — keep edits in Spanish to match the existing voice, including README.md.
 
@@ -23,7 +23,7 @@ When editing, keep that separation intentional: a rule about *what* the SDD flow
 
 ### The SKILL.md control flow
 
-`skills/groundwork/SKILL.md` is the entry point and the actual source of truth for how this skill behaves — read it before changing any asset. It defines a strict 6-step procedure the invoking AI must follow in the *target* repo:
+`skills/agent-harness/SKILL.md` is the entry point and the actual source of truth for how this skill behaves — read it before changing any asset. It defines a strict 6-step procedure the invoking AI must follow in the *target* repo:
 
 1. **Audit, read-only** — detect existing `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, existing `.agents/`/`.claude/`/`.opencode/` harness, real test/build/lint commands (never invented), git status/branches, integration branch.
 2. **Choose tools** — ask the user which AI(s) they use; load only the matching `references/*.md`.
