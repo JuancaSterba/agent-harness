@@ -1,5 +1,5 @@
 # AGENTS.md — groundwork
-Skill de Claude Code (con adaptadores para OpenCode, Gemini CLI, Cursor y Copilot) que inicializa repos para Spec-Driven Development (SDD) con agentes de IA.
+Skill de Claude Code (con adaptadores para OpenCode, Gemini CLI y Copilot) que inicializa repos para Spec-Driven Development (SDD) con agentes de IA.
 
 ## Stack y estructura
 - Tecnologías: Ninguno — repo de contenido (Markdown, YAML, JSON, TOML) para una skill de Claude Code; sin runtime ni dependencias.

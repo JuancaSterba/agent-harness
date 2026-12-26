@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-`groundwork` is a single Claude Code **skill** (`skills/groundwork/`), distributed via `npx skills add JuancaSterba/groundwork`. It does not contain an application — there is no build, lint, or test command, and no package manifest. The skill's job is to initialize *other* repositories for Spec-Driven Development (SDD) with AI agents, adapted to whichever AI tool(s) the target repo's user picks (Claude Code, OpenCode, Gemini CLI, Cursor, Copilot, or a tool-agnostic "universal mode").
+`groundwork` is a single Claude Code **skill** (`skills/groundwork/`), distributed via `npx skills add JuancaSterba/groundwork`. It does not contain an application — there is no build, lint, or test command, and no package manifest. The skill's job is to initialize *other* repositories for Spec-Driven Development (SDD) with AI agents, adapted to whichever AI tool(s) the target repo's user picks (Claude Code, OpenCode, Gemini CLI, Copilot, or a tool-agnostic "universal mode").
 
 All skill content (instructions, templates, docs) is written in **Spanish** — keep edits in Spanish to match the existing voice, including README.md.
 
@@ -17,7 +17,7 @@ Because this is a skill-authoring repo, "testing" a change means re-reading `SKI
 ### Two layers, by design
 
 - **Núcleo (core)** — `assets/nucleo/`: tool-agnostic. `AGENTS.md`, `docs/{constitution,memory,todo}.md`, `.agents/commands/sdd-*.md`, `.agents/roles/{coordinator,planner,implementer,reviewer}.md`, `.agents/skills/sdd/SKILL.md`. Any AI that can read `AGENTS.md` can run the whole SDD flow from this layer alone.
-- **Módulos (one per tool)** — `assets/{claude-code,opencode,cursor,gemini-cli,copilot}/`: thin adapters that wire a specific tool into the core without duplicating any rule. This is why rules "only live once": adding or changing a tool should never require editing the núcleo templates.
+- **Módulos (one per tool)** — `assets/{claude-code,opencode,gemini-cli,copilot}/`: thin adapters that wire a specific tool into the core without duplicating any rule. This is why rules "only live once": adding or changing a tool should never require editing the núcleo templates.
 
 When editing, keep that separation intentional: a rule about *what* the SDD flow does belongs in `assets/nucleo/`; a rule about *how a specific tool* invokes it belongs in that tool's module and its `references/<tool>.md`.
 
@@ -25,7 +25,7 @@ When editing, keep that separation intentional: a rule about *what* the SDD flow
 
 `skills/groundwork/SKILL.md` is the entry point and the actual source of truth for how this skill behaves — read it before changing any asset. It defines a strict 6-step procedure the invoking AI must follow in the *target* repo:
 
-1. **Audit, read-only** — detect existing `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, existing `.agents/`/`.claude/`/`.opencode/`/`.cursor/` harness, real test/build/lint commands (never invented), git status/branches, integration branch.
+1. **Audit, read-only** — detect existing `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, existing `.agents/`/`.claude/`/`.opencode/` harness, real test/build/lint commands (never invented), git status/branches, integration branch.
 2. **Choose tools** — ask the user which AI(s) they use; load only the matching `references/*.md`.
 3. **Propose and wait for approval** — show a file-by-file plan (create/merge/move/no-change) and **stop** until the user approves. This gate is load-bearing: nothing is written before approval.
 4. **Apply** — copy templates from `assets/`, replace `{{MARCADORES}}` placeholders, merge with what already exists per the merge rules in `SKILL.md` (preserve existing principles/numbering, `git mv` for case-only renames on Windows/macOS, never overwrite a same-named existing command, no sample specs or empty folders).
@@ -44,7 +44,7 @@ The flow the target repo ends up running is `/sdd-spec` → `/sdd-clarify` → (
 
 - **Claude Code** (`references/claude-code.md`): the main session acts as coordinator — there's no separate coordinator agent file. `AGENTS.md` is auto-read only when no `CLAUDE.md` exists; when both exist the `CLAUDE.md` needs an explicit `@AGENTS.md` import line. Command args use `$ARGUMENTS`/`$0`-based positionals. Subagents can't prompt the user.
 - **OpenCode** (`references/opencode.md`): templates target the **V2** permission syntax (`permissions` as a list of `action`/`resource`/`effect` rules). V1 silently ignores `permissions`, which would leave reviewer/coordinator able to edit — check `opencode --version` before applying and warn if it's 1.x. Last matching rule wins; `*` matches `/` too.
-- **Gemini CLI / Cursor / Copilot / universal** (`references/otras-herramientas.md`): documented from the tools' docs, **not** live-verified — say so when applying them, and double check current syntax before writing files.
+- **Gemini CLI / Copilot / universal** (`references/otras-herramientas.md`): documented from the tools' docs, **not** live-verified — say so when applying them, and double check current syntax before writing files.
 
 ### Root-directory hygiene rule
 

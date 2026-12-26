@@ -13,7 +13,7 @@ Audita el repo, pregunta con qué IA vas a trabajar, muestra los cambios y esper
 |---|---|
 | OpenCode 2.x | Carga de agentes, permisos y comandos probada en 2.6.7 |
 | Claude Code | Formato validado, sin prueba en vivo |
-| Gemini CLI, Cursor, GitHub Copilot | Formato validado, sin prueba en vivo |
+| Gemini CLI, GitHub Copilot | Formato validado, sin prueba en vivo |
 | Otra IA | Modo universal: se piden los procedimientos en el chat |
 
 ## Instalación

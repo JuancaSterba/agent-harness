@@ -1,6 +1,6 @@
 ---
 name: groundwork
-description: Prepara un repositorio, nuevo o existente, para trabajar con Spec-Driven Development (SDD) y agentes de IA, sin romper lo que ya hay. Crea o fusiona AGENTS.md, docs/constitution.md, docs/memory.md, docs/todo.md, los comandos /sdd-* y los roles planner, implementer y reviewer, y los adapta a las IA que elija el usuario (Claude Code, OpenCode, Gemini CLI, Cursor, Copilot u otra). Usala siempre que el usuario pida inicializar un proyecto con IA, configurar SDD, armar o adaptar AGENTS.md, montar el arnés o los guardarraíles, configurar Claude Code u OpenCode multiagente, ordenar los markdown de la raíz o aplicar el manual de inicialización, aunque no diga "SDD". No la uses para programar una funcionalidad en un repo que ya tiene el flujo montado; ahí van los comandos /sdd-*.
+description: Prepara un repositorio, nuevo o existente, para trabajar con Spec-Driven Development (SDD) y agentes de IA, sin romper lo que ya hay. Crea o fusiona AGENTS.md, docs/constitution.md, docs/memory.md, docs/todo.md, los comandos /sdd-* y los roles planner, implementer y reviewer, y los adapta a las IA que elija el usuario (Claude Code, OpenCode, Gemini CLI, Copilot u otra). Usala siempre que el usuario pida inicializar un proyecto con IA, configurar SDD, armar o adaptar AGENTS.md, montar el arnés o los guardarraíles, configurar Claude Code u OpenCode multiagente, ordenar los markdown de la raíz o aplicar el manual de inicialización, aunque no diga "SDD". No la uses para programar una funcionalidad en un repo que ya tiene el flujo montado; ahí van los comandos /sdd-*.
 ---
 
 # Inicializar un repo con SDD
@@ -19,7 +19,7 @@ Esta skill configura; no toca código de la aplicación ni implementa funcionali
 Averiguá en el repo, sin preguntar lo que se puede leer:
 
 - **Contexto existente:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, constitución, memoria y backlog (en la raíz o en `docs/`, con cualquier combinación de mayúsculas), y `specs/`.
-- **Arnés existente:** `.agents/`, `.claude/`, `.opencode/`, `.cursor/`, con sus comandos y skills. También `opencode.json` u `opencode.jsonc`.
+- **Arnés existente:** `.agents/`, `.claude/`, `.opencode/`, con sus comandos y skills. También `opencode.json` u `opencode.jsonc`.
 - **Stack y comandos reales** de test, build y lint, sacados de manifiestos, CI o README. No los inventes: si no hay tests, decilo.
 - **Git:** `git status --short`, rama actual y `git branch -a`. Anotá los cambios previos sin commitear, incluidos los borrados: son del usuario, no los reviertas ni los mezcles.
 - **Rama de integración:** puede ser `dev`, `develop` u otra, o no existir (se integra directo a `main`). Se escribe en muchos archivos, así que definila antes de generar nada. Si hay dos candidatas, preguntá. No crees ramas de integración.
@@ -35,7 +35,7 @@ Preguntá con qué IA va a trabajar, salvo que ya lo haya dicho. Puede elegir va
 |---|---|
 | Claude Code | `references/claude-code.md` |
 | OpenCode | `references/opencode.md` |
-| Gemini CLI, Cursor, Copilot | su sección en `references/otras-herramientas.md` |
+| Gemini CLI, Copilot | su sección en `references/otras-herramientas.md` |
 | Otra, o no sabe todavía | modo universal, en `references/otras-herramientas.md` |
 
 Leé solo las referencias elegidas. Si la herramienta permite un modelo por rol, preguntá también eso, ofreciendo solo modelos que estén disponibles de verdad. No instales módulos "por las dudas": se pueden sumar después volviendo a usar esta skill.

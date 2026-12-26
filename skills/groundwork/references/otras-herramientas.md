@@ -1,4 +1,4 @@
-# Gemini CLI, Cursor, Copilot y otras
+# Gemini CLI, Copilot y otras
 
 Estos módulos están escritos según la documentación, sin prueba en vivo. Antes de aplicarlos, confirmá el formato en la documentación vigente, y decile al usuario qué no pudiste verificar.
 
@@ -9,13 +9,6 @@ Estos módulos están escritos según la documentación, sin prueba en vivo. Ant
 - Los roles se cumplen por instrucción, en sesiones separadas.
 - Verificación: `/memory show` muestra el contenido de `AGENTS.md`.
 - Documentación: https://geminicli.com/docs/cli/custom-commands.md
-
-## Cursor
-
-- Lee `AGENTS.md` de la raíz sin configuración.
-- Agentes: `assets/cursor/agents/` → `.cursor/agents/`. Cursor también lee `.claude/agents/`: si el usuario usa las dos herramientas, dejá solo los de `.claude/`. No hay agente `coordinator`: lo hace el chat principal, igual que en Claude Code.
-- Comandos: `assets/cursor/comando.template.md` → `.cursor/commands/sdd-*.md`.
-- Documentación: https://cursor.com/docs/subagents
 
 ## GitHub Copilot
 
