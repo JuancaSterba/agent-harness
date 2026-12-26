@@ -1,0 +1,6 @@
+description = "Redacta la spec de una funcionalidad en notación EARS."
+prompt = """
+Argumentos: {{args}}
+
+Actuá según `.agents/roles/coordinator.md` y seguí los pasos de `.agents/commands/sdd-spec.md`.
+"""

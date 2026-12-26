@@ -4,3 +4,7 @@ __pycache__/
 node_modules/
 *.skill
 *.zip
+
+# Junction/symlink local a skills/groundwork/ (dogfooding): no versionar,
+# el contenido real ya está trackeado en skills/groundwork/.
+.claude/skills/

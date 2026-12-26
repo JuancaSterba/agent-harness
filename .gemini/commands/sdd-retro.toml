@@ -1,0 +1,6 @@
+description = "Cierra la funcionalidad y actualiza el contexto."
+prompt = """
+Argumentos: {{args}}
+
+Actuá según `.agents/roles/coordinator.md` y seguí los pasos de `.agents/commands/sdd-retro.md`.
+"""

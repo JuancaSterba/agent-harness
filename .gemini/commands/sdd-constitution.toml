@@ -1,0 +1,6 @@
+description = "Crea o revisa la constitución del proyecto."
+prompt = """
+Argumentos: {{args}}
+
+Actuá según `.agents/roles/coordinator.md` y seguí los pasos de `.agents/commands/sdd-constitution.md`.
+"""
