@@ -5,6 +5,6 @@ node_modules/
 *.skill
 *.zip
 
-# Junction/symlink local a skills/groundwork/ (dogfooding): no versionar,
-# el contenido real ya está trackeado en skills/groundwork/.
+# Junction/symlink local a skills/agent-harness/ (dogfooding): no versionar,
+# el contenido real ya está trackeado en skills/agent-harness/.
 .claude/skills/

@@ -3,18 +3,21 @@
 Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 
 ## Estado actual
-- Flujo SDD configurado. Última spec completada: `specs/003-verificar-git-inicializado/` (chequeo de Git inicializado en el Paso 1 de SKILL.md), mergeada a `develop` por squash (`4d311e0`).
+- Flujo SDD configurado. Última spec completada y cerrada: `specs/004-renombrar-agent-harness/` (renombre de "groundwork" a "agent-harness" en todo el contenido vivo del repo), VEREDICTO: APROBADO. Repo remoto publicado como `JuancaSterba/agent-harness` (con descripción), `develop`/`main` sincronizados con `origin`, carpeta raíz local y junction `.claude/skills/agent-harness` ya renombradas.
 
 ## Decisiones técnicas clave
 - [2026-12-26] Adopción de SDD, contexto en `docs/` y PR obligatorio hacia `develop`.
 - [2026-12-26] Spec 001: se discontinuó el módulo de Cursor en la fuente de la skill y en los artefactos de este repo. No se desinstala Cursor en repos de terceros instalado por una versión anterior.
 - [2026-12-26] Spec 002: se instalaron las 6 correcciones de proceso del coordinador (RF-1 a RF-6) tanto en `assets/nucleo/` como en las copias ya aplicadas de este repo (`.agents/`, `AGENTS.md`, `docs/constitution.md`).
 - [2026-12-26] Spec 003: el chequeo de Git inicializado se agregó solo en `skills/groundwork/SKILL.md` (Paso 1), sin copia aplicada paralela en este repo porque ya tiene Git inicializado desde antes.
+- [2026-12-26] Spec 004: repo y skill renombrados a "agent-harness" (`skills/groundwork` → `skills/agent-harness` con `git mv`, frontmatter, `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/constitution.md`, `.gitignore` y junction local). Menciones históricas en `docs/memory.md` y specs 001-003 quedan intactas a propósito.
 
 ## Aprendizajes y errores a evitar
 - [2026-12-26] Spec 001: los encargos de `/sdd-implement` por tarea no pidieron explícitamente el commit `feat: cumple RF-x`. Se resolvió dejando que el commit de squash del PR llevara ese prefijo.
 - [2026-12-26] Spec 002: el mecanismo de detección automática de cierre de RF (RF-5) funcionó en la práctica — los commits `feat: cumple RF-x` se hicieron solos en las tareas que cerraban requisitos.
 - [2026-12-26] Spec 003: primera de las tres specs con VEREDICTO: APROBADO sin ningún hallazgo, ni de contenido ni de proceso — tanto el cierre automático de RF como el commit en rama corta de retro ya venían rodados de las specs anteriores.
+- [2026-12-26] Spec 004: al llegar a `/sdd-validate` se descubrió que este repo no tenía remoto de GitHub configurado ni existía `groundwork`/`agent-harness` en la cuenta `JuancaSterba` — RF-9b había asumido un remoto ya existente para renombrar. Se resolvió integrando feature + retro a `develop` por squash local (sin PR de GitHub, justificado por la falta de remoto) y publicando el repo directo con el nombre final `agent-harness`, sin necesidad de renombrarlo después.
+- [2026-12-26] Spec 004: tras el rename manual de la carpeta raíz local (RF-9a), la junction `.claude/skills/agent-harness` quedó rota porque su `-Target` absoluto seguía apuntando a la ruta vieja (`C:\dev\personal\groundwork\...`); no estaba contemplada explícitamente en el texto de RF-9a. Se detectó verificando que la junction resuelve contenido real, no solo que `Test-Path` da `True`, y se recreó con el mismo patrón de RF-8.
 
 ## Próximos pasos
 - Ninguno puntual todavía; la próxima spec la define el usuario.

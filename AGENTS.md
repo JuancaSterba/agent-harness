@@ -1,9 +1,9 @@
-# AGENTS.md — groundwork
+# AGENTS.md — agent-harness
 Skill de Claude Code (con adaptadores para OpenCode, Gemini CLI y Copilot) que inicializa repos para Spec-Driven Development (SDD) con agentes de IA.
 
 ## Stack y estructura
 - Tecnologías: Ninguno — repo de contenido (Markdown, YAML, JSON, TOML) para una skill de Claude Code; sin runtime ni dependencias.
-- Estructura: `skills/groundwork/{SKILL.md,assets/,references/}` (fuente de la skill), más `.agents/` y `docs/` para el propio flujo SDD de este repo; `specs/` para SDD.
+- Estructura: `skills/agent-harness/{SKILL.md,assets/,references/}` (fuente de la skill), más `.agents/` y `docs/` para el propio flujo SDD de este repo; `specs/` para SDD.
 
 ## Comandos esenciales
 - Tests: `No hay suite automatizada; verificar a mano con el Paso 5 de SKILL.md (marcadores, sintaxis y rama de integración)`

@@ -1,4 +1,4 @@
-# Constitución — groundwork
+# Constitución — agent-harness
 
 Toda spec, plan y línea de código debe acatar estos principios:
 
