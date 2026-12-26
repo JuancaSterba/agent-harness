@@ -1,0 +1,6 @@
+description = "{{DESCRIPCION_COMANDO}}"
+prompt = """
+Argumentos: {{args}}
+
+Actuá según `.agents/roles/coordinator.md` y seguí los pasos de `.agents/commands/{{COMANDO}}.md`.
+"""
