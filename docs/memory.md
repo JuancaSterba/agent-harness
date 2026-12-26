@@ -3,7 +3,7 @@
 Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 
 ## Estado actual
-- Flujo SDD configurado. Última spec completada: `specs/004-renombrar-agent-harness/` (renombre de "groundwork" a "agent-harness" en todo el contenido vivo del repo), VEREDICTO: APROBADO, **pendiente de PR**: todavía no hay remoto de GitHub configurado (ver "Próximos pasos").
+- Flujo SDD configurado. Última spec completada y cerrada: `specs/004-renombrar-agent-harness/` (renombre de "groundwork" a "agent-harness" en todo el contenido vivo del repo), VEREDICTO: APROBADO. Repo remoto publicado como `JuancaSterba/agent-harness` (con descripción), `develop`/`main` sincronizados con `origin`, carpeta raíz local y junction `.claude/skills/agent-harness` ya renombradas.
 
 ## Decisiones técnicas clave
 - [2026-12-26] Adopción de SDD, contexto en `docs/` y PR obligatorio hacia `develop`.
@@ -16,8 +16,8 @@ Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 - [2026-12-26] Spec 001: los encargos de `/sdd-implement` por tarea no pidieron explícitamente el commit `feat: cumple RF-x`. Se resolvió dejando que el commit de squash del PR llevara ese prefijo.
 - [2026-12-26] Spec 002: el mecanismo de detección automática de cierre de RF (RF-5) funcionó en la práctica — los commits `feat: cumple RF-x` se hicieron solos en las tareas que cerraban requisitos.
 - [2026-12-26] Spec 003: primera de las tres specs con VEREDICTO: APROBADO sin ningún hallazgo, ni de contenido ni de proceso — tanto el cierre automático de RF como el commit en rama corta de retro ya venían rodados de las specs anteriores.
-- [2026-12-26] Spec 004: al llegar a `/sdd-validate` se descubrió que este repo no tiene remoto de GitHub configurado (`git remote -v` vacío) y que no existe ningún repo `groundwork`/`agent-harness` en la cuenta `JuancaSterba` — RF-9b asumía un remoto ya existente para renombrar. El usuario eligió no crear el remoto todavía, así que el PR de esta spec queda pendiente hasta que decida hacerlo.
+- [2026-12-26] Spec 004: al llegar a `/sdd-validate` se descubrió que este repo no tenía remoto de GitHub configurado ni existía `groundwork`/`agent-harness` en la cuenta `JuancaSterba` — RF-9b había asumido un remoto ya existente para renombrar. Se resolvió integrando feature + retro a `develop` por squash local (sin PR de GitHub, justificado por la falta de remoto) y publicando el repo directo con el nombre final `agent-harness`, sin necesidad de renombrarlo después.
+- [2026-12-26] Spec 004: tras el rename manual de la carpeta raíz local (RF-9a), la junction `.claude/skills/agent-harness` quedó rota porque su `-Target` absoluto seguía apuntando a la ruta vieja (`C:\dev\personal\groundwork\...`); no estaba contemplada explícitamente en el texto de RF-9a. Se detectó verificando que la junction resuelve contenido real, no solo que `Test-Path` da `True`, y se recreó con el mismo patrón de RF-8.
 
 ## Próximos pasos
-- Crear el repo remoto en GitHub (o indicar uno existente) para poder pushear y abrir el PR de `specs/004-renombrar-agent-harness/` hacia `develop`.
-- Una vez mergeado ese PR: renombrar la carpeta raíz local (`C:\dev\personal\groundwork` → `agent-harness`, con la sesión cerrada) y, si corresponde, el repo remoto en GitHub (instrucciones exactas en `specs/004-renombrar-agent-harness/plan.md`, RF-9a/RF-9b).
+- Ninguno puntual todavía; la próxima spec la define el usuario.

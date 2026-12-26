@@ -1,4 +1,2 @@
 # Tareas 004
 Estado: aprobadas
-
-- [x] T10 (cierre, sin RF propio — cubre RNF-1, RNF-3 y RNF-4): correr `grep -rli "groundwork" . --exclude-dir=.git` y confirmar que el resultado es EXACTAMENTE: `docs/memory.md`, `specs/001-quitar-soporte-cursor/spec.md`, `specs/001-quitar-soporte-cursor/plan.md`, `specs/002-mejoras-proceso-coordinador/spec.md`, `specs/002-mejoras-proceso-coordinador/plan.md`, `specs/003-verificar-git-inicializado/spec.md`, `specs/003-verificar-git-inicializado/plan.md`, `specs/004-renombrar-agent-harness/spec.md`, `specs/004-renombrar-agent-harness/plan.md` y `specs/004-renombrar-agent-harness/tasks.md` — nada más. Cualquier otro archivo en el resultado es un caso de error de la spec: sumarlo al RF correspondiente antes de cerrar. Además: confirmar que todo el contenido agregado o modificado quedó en español (RNF-1) y correr `git diff --check` sin salida (RNF-3, sin roturas de Markdown).
