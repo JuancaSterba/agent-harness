@@ -32,7 +32,7 @@ En el repositorio que quieras preparar, pedile a la IA:
 
 Después, el ciclo de trabajo es:
 
-`/sdd-spec` → `/sdd-clarify` → `/sdd-plan` → `/sdd-tasks` → `/sdd-implement` → `/sdd-validate` → PR → `/sdd-retro`
+`/sdd-spec` → `/sdd-clarify` → `/sdd-plan` → `/sdd-tasks` → `/sdd-implement` → `/sdd-validate` → `/sdd-retro` → PR
 
 La spec, el plan y las tareas necesitan aprobación humana. Validar no autoriza merge ni deploy.
 

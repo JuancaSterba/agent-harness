@@ -16,15 +16,15 @@ Skill de Claude Code (con adaptadores para OpenCode, Gemini CLI y Copilot) que i
 - Higiene: no crear Markdown de control sueltos en la raíz.
 
 ## Flujo SDD
-`/sdd-spec` → `/sdd-clarify` → aprobación → `/sdd-plan` → `/sdd-tasks` → aprobación → `/sdd-implement` → `/sdd-validate` → PR → `/sdd-retro`
+`/sdd-spec` → `/sdd-clarify` → aprobación → `/sdd-plan` → `/sdd-tasks` → aprobación → `/sdd-implement` → `/sdd-validate` → `/sdd-retro` → PR
 Procedimientos en `.agents/commands/`, roles en `.agents/roles/`, método y plantillas en `.agents/skills/sdd/SKILL.md`.
 Si te piden un `/sdd-*` y tu herramienta no lo tiene como comando, seguí su archivo en `.agents/commands/`.
 
 ## Git
 - `develop` es la rama de integración y la base de los PR de trabajo; `main` solo recibe PR desde `develop`.
-- Prohibido commit, push o merge directo a esas ramas. Se trabaja en `feat/NNN-nombre` (funcionalidades) o en una rama corta `chore/...` (cambios de documentación o de proceso, como los de `/sdd-retro`), y se integra por PR aprobado (squash).
+- Prohibido commit, push o merge directo a esas ramas. Se trabaja en `feat/NNN-nombre` (funcionalidades) o en una rama corta `chore/...` (cambios de documentación o de proceso), y se integra por PR aprobado (squash).
 - Commits en 2 niveles: `task: ...` por tarea y `feat: cumple RF-x` al completar un requisito.
-- Validar habilita el PR; no autoriza merge ni deploy.
+- Validar habilita la retro, y el PR se abre después de ella; validar no autoriza merge ni deploy.
 
 ## Guardarraíles
 - SIEMPRE: test antes que código; suite en verde.
