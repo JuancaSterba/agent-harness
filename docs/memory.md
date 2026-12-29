@@ -3,7 +3,7 @@
 Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 
 ## Estado actual
-- Flujo SDD configurado. Última spec completada y validada: `specs/006-retro-en-mismo-pr/` (la retro se hace en la rama de la funcionalidad, con un único PR por spec), VEREDICTO: APROBADO sin bloqueantes. Repo remoto `JuancaSterba/agent-harness` operativo.
+- Flujo SDD configurado. Última spec completada y validada: `specs/007-clasificar-pedidos/` (cada pedido se clasifica como ajuste simple, con `/sdd-fix`, o SDD completo), VEREDICTO: APROBADO sin bloqueantes. Repo remoto `JuancaSterba/agent-harness` operativo.
 
 ## Decisiones técnicas clave
 - [2026-12-26] Adopción de SDD, contexto en `docs/` y PR obligatorio hacia `develop`.
@@ -13,6 +13,7 @@ Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 - [2026-12-26] Spec 004: repo y skill renombrados a "agent-harness" (`skills/groundwork` → `skills/agent-harness` con `git mv`, frontmatter, `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/constitution.md`, `.gitignore` y junction local). Menciones históricas en `docs/memory.md` y specs 001-003 quedan intactas a propósito.
 - [2026-12-26] Spec 005: se desactivó por defecto la atribución automática de commits y PRs en Claude Code con `"attribution": { "commit": "", "pr": "" }` en `skills/agent-harness/assets/claude-code/settings.json` y `.claude/settings.json`, y se documentaron reglas de fusión no destructivas en `skills/agent-harness/references/claude-code.md`.
 - [2026-12-28] Spec 006: la retro se hace en `feat/NNN-nombre`, después de la validación aprobada y antes del PR, con un solo PR por spec. El push y el PR pasan a la etapa de retro, con confirmación del usuario. Si la revisión del PR cambia la implementación, se revalida; `reviewer` no audita la retro. Se cambiaron el núcleo y sus copias aplicadas, sin tocar adaptadores.
+- [2026-12-28] Spec 007: cada pedido se clasifica como ajuste simple (`/sdd-fix`) o SDD completo, con confirmación del usuario. La regla vive en `AGENTS.md`, porque se lee siempre, y el procedimiento en el comando. Cambiaron los principios 1, 4, 5 y 6 de la constitución. Los PR se integran con merge commit, no squash, para conservar los commits por tarea y por requisito. Un commit que solo toque `docs/todo.md` puede ir directo a `develop` a pedido explícito. En un ajuste simple, `reviewer` audita solo si se toca código, incluidas las instrucciones para IA.
 
 ## Aprendizajes y errores a evitar
 - [2026-12-26] Spec 001: los encargos de `/sdd-implement` por tarea no pidieron explícitamente el commit `feat: cumple RF-x`. Se resolvió dejando que el commit de squash del PR llevara ese prefijo.
@@ -23,6 +24,8 @@ Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 - [2026-12-26] Spec 005: en un repo sin runtime, anclar los RF de fusión directamente a lo que deben indicar las instrucciones Markdown evita RF duplicados o no ejecutables (detectado en `/sdd-clarify`). En Windows PowerShell 5.1, leer con `Get-Content -Encoding UTF8` y evitar `Set-Content -Encoding UTF8` previene falsos fallos con tildes e inyección de BOM (`EF BB BF`).
 - [2026-12-28] Spec 006: la memoria no debe guardar estado que Git ya tiene. La auditoría de `/sdd-clarify` detectó que registrar "pendiente de merge" quedaría falso apenas se mergea y obligaría a otro PR para corregirlo.
 - [2026-12-28] Spec 006: un script único de verificación en el plan, corrido en rojo antes de implementar y con el conteo de fallos esperado por tarea (46 → 30 → 14 → 8 → 0), hizo comprobable cada tarea sin suite automatizada.
+- [2026-12-28] Spec 007: un script de expresiones regulares prueba que el texto está, no que el procedimiento funcione. Seguir `/sdd-fix` de punta a punta con casos de borde encontró huecos que `/sdd-clarify` y el script no vieron, y obligó a una enmienda. Conviene hacer ese recorrido sobre el texto del plan, antes de implementar.
+- [2026-12-28] Spec 007: `AGENTS.md` y su plantilla quedaron en 39 líneas, el límite: la próxima regla obliga a compactar.
 
 ## Próximos pasos
-- Ninguno puntual todavía; la próxima spec la define el usuario.
+- La próxima spec la define el usuario.
