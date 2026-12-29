@@ -15,6 +15,12 @@ Skill de Claude Code (con adaptadores para OpenCode, Gemini CLI y Copilot) que i
 - Parking lot: las ideas fuera de alcance van a `docs/todo.md`, sin implementarlas.
 - Higiene: no crear Markdown de control sueltos en la raíz.
 
+## Clasificar antes de empezar
+- Todo pedido de cambio se clasifica como ajuste simple o SDD completo. Explicá el motivo en una línea y no empieces hasta que el usuario confirme; el silencio no es confirmación. Si prefiere SDD completo, seguilo sin discutirlo.
+- Ajuste simple: no cambia el comportamiento esperado (textos, estilos, documentación, o un bug con causa clara y alcance acotado). Seguí `.agents/commands/sdd-fix.md`, leído antes de redactar la propuesta; si la presentás en el mismo mensaje que la clasificación, una sola respuesta puede confirmar las dos.
+- SDD completo: comportamiento nuevo, contratos de API, esquemas de datos, seguridad, dependencias nuevas, requisitos ambiguos o cualquier duda; no decidas solo por la cantidad de líneas. Seguí `.agents/commands/sdd-spec.md`.
+- No se clasifican: las consultas y pedidos de solo lectura, las anotaciones en `docs/todo.md`, los comandos `/sdd-*` invocados por el usuario ni el trabajo de una spec en curso.
+
 ## Flujo SDD
 `/sdd-spec` → `/sdd-clarify` → aprobación → `/sdd-plan` → `/sdd-tasks` → aprobación → `/sdd-implement` → `/sdd-validate` → `/sdd-retro` → PR
 Procedimientos en `.agents/commands/`, roles en `.agents/roles/`, método y plantillas en `.agents/skills/sdd/SKILL.md`.
@@ -22,11 +28,12 @@ Si te piden un `/sdd-*` y tu herramienta no lo tiene como comando, seguí su arc
 
 ## Git
 - `develop` es la rama de integración y la base de los PR de trabajo; `main` solo recibe PR desde `develop`.
-- Prohibido commit, push o merge directo a esas ramas. Se trabaja en `feat/NNN-nombre` (funcionalidades) o en una rama corta `chore/...` (cambios de documentación o de proceso), y se integra por PR aprobado (squash).
-- Commits en 2 niveles: `task: ...` por tarea y `feat: cumple RF-x` al completar un requisito.
-- Validar habilita la retro, y el PR se abre después de ella; validar no autoriza merge ni deploy.
+- Prohibido commit, push o merge directo a esas ramas: todo entra por PR aprobado y con merge commit, para conservar los commits por tarea y por requisito. Única excepción: un commit que solo toque `docs/todo.md` va directo a `develop`, con el commit y el push hechos cada uno a pedido explícito del usuario.
+- SDD completo: rama `feat/NNN-nombre` y commits en 2 niveles, `task: ...` por tarea y `feat: cumple RF-x` al completar un requisito.
+- Ajuste simple: rama `fix/...` (bugs) o `chore/...` (los demás), con commits que usan el prefijo de su rama, `fix: ...` o `chore: ...`, sin `task:` ni `feat: cumple RF-x`.
+- En SDD completo, validar habilita la retro, y el PR se abre después de ella. En los dos caminos, ninguna aprobación, validación ni auditoría autoriza merge ni deploy.
 
 ## Guardarraíles
-- SIEMPRE: test antes que código; suite en verde.
+- SIEMPRE: test que falla primero para comportamiento nuevo y bugs; si el comportamiento no cambia, tests existentes en verde antes y después. La suite completa termina en verde.
 - PREGUNTAR ANTES: dependencias nuevas, contratos de API, esquemas de datos.
-- PROHIBIDO: código sin spec aprobada; secretos, tokens o credenciales.
+- PROHIBIDO: código sin spec aprobada, salvo un ajuste simple con propuesta aprobada; secretos, tokens o credenciales.
