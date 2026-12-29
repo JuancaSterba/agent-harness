@@ -8,8 +8,8 @@ Ideas y deuda técnica. No implementar nada de acá de forma espontánea: cada �
 
 ## Deuda técnica
 - Fijar en el paso 5 de `sdd-retro` el mensaje de commit `docs: retro NNN-nombre`, para que al revalidar `reviewer` pueda identificar y excluir los commits de la retro (sugerencia de la validación de la 006).
-- Casos de borde de `/sdd-fix` sin definir (validación de la 007); resolver si aparecen al usarlo: bug que no toca código (¿test previo o alcanza con la verificación final?); usuario que no da el OK para guardar o quitar lo hecho; sobrante ya commiteado; prefijo de la rama si cambia el alcance; sin Git, qué hacer con los archivos modificados al pasar a spec; rama conservada con PR abierto; hacer el commit de avance antes de redactar la spec.
-- Restos de ramas al aplicar la skill (validación de la 007). Sin rama de integración, `AGENTS.md` la sigue nombrando, y la constitución e `implementer` quedan con la principal repetida ("ni a `main` ni a `main`"). Sin Git, `implementer` remite a la sección Git de `AGENTS.md`, que no se genera.
+- Casos de borde de `/sdd-fix` sin definir (validación de la 007); resolver si aparecen al usarlo: bug que no toca código (¿test previo o alcanza con la verificación final?); usuario que no da el OK para guardar o quitar lo hecho; sobrante ya commiteado; prefijo de la rama si cambia el alcance; sin Git, qué hacer con los archivos modificados al pasar a spec; rama conservada con PR abierto; hacer el commit de avance antes de redactar la spec. Del primer uso real: sin suite, dónde se guarda la comprobación y cómo la recibe `reviewer`; quitar de `docs/memory.md` un próximo paso ya cumplido; anotar deuda nueva en `docs/todo.md`.
+- Al aplicar la skill en un repo sin Git, también hablan de ramas, commits o PR la constitución (principios 5 y 6), `docs/memory.md`, los roles `coordinator` e `implementer` y los comandos `sdd-plan`, `sdd-implement`, `sdd-validate` y `sdd-retro` generados. Lo más serio: `/sdd-implement` frena si la rama no es `feat/NNN-nombre`, así que sin Git el flujo SDD completo se traba.
 
 ## Bugs menores
 

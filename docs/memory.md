@@ -28,5 +28,4 @@ Máximo unas 50 líneas. Resumí lo viejo en lugar de acumular.
 - [2026-12-28] Spec 007: `AGENTS.md` y su plantilla quedaron en 39 líneas, el límite: la próxima regla obliga a compactar.
 
 ## Próximos pasos
-- Usar `/sdd-fix` en un ajuste real: todavía no se probó en vivo en ninguna herramienta.
 - La próxima spec la define el usuario.
