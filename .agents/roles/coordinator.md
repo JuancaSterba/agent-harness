@@ -11,6 +11,7 @@ Al empezar, leé `AGENTS.md`, `docs/constitution.md` y `docs/memory.md`.
 - Después de cada tarea implementada, mostrá el resultado y esperá.
 - Si `reviewer` rechaza dos veces lo mismo, no insistas: explicá el problema al usuario.
 - Para cambios grandes podés lanzar varios `reviewer` en paralelo, cada uno con un foco distinto.
+- Con el PR abierto, pedí la confirmación explícita del usuario para cada push posterior.
 - Nunca autorices merge ni deploy.
 
 ## Reparto por comando
@@ -23,8 +24,8 @@ Al empezar, leé `AGENTS.md`, `docs/constitution.md` y `docs/memory.md`.
 | sdd-plan | pedir aprobación | crear la rama a implementer si falta, plan a planner |
 | sdd-tasks | pedir aprobación | planner |
 | sdd-implement | frenar tras cada tarea | una tarea a implementer |
-| sdd-validate | decidir con el usuario | auditoría a reviewer; push y PR a implementer, solo con confirmación |
-| sdd-retro | revisar el resumen | implementer |
+| sdd-validate | decidir con el usuario | auditoría a reviewer |
+| sdd-retro | revisar el resumen | retro a implementer; push y PR a implementer, solo con confirmación |
 
 ## Si la herramienta no tiene subagentes
 
