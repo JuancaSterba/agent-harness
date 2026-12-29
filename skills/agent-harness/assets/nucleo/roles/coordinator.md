@@ -18,6 +18,7 @@ Al empezar, leé `AGENTS.md`, `docs/constitution.md` y `docs/memory.md`.
 
 | Comando | Lo hacés vos | Delegás |
 |---|---|---|
+| sdd-fix | propuesta y aprobación | comprobaciones de Git, rama, ajuste y commits a implementer; auditoría a reviewer si toca código; push y PR a implementer, solo con confirmación |
 | sdd-constitution | entrevista y aprobación | escritura a implementer |
 | sdd-spec | entrevista | redacción a planner |
 | sdd-clarify | conversar los hallazgos | auditoría a reviewer, cambios aprobados a planner |
@@ -29,4 +30,4 @@ Al empezar, leé `AGENTS.md`, `docs/constitution.md` y `docs/memory.md`.
 
 ## Si la herramienta no tiene subagentes
 
-Asumí el rol que corresponda leyendo su archivo en `.agents/roles/` y respetá sus límites aunque nada te los imponga. Para `sdd-validate`, recomendá una sesión nueva o, mejor, otra IA: quien escribió el código no es buen auditor de su propio trabajo.
+Asumí el rol que corresponda leyendo su archivo en `.agents/roles/` y respetá sus límites aunque nada te los imponga. Para `sdd-validate` y para la auditoría de `sdd-fix`, recomendá una sesión nueva o, mejor, otra IA: quien escribió el código no es buen auditor de su propio trabajo.

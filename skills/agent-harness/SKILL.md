@@ -77,8 +77,8 @@ Otros marcadores: `{{PROYECTO}}`, `{{DESCRIPCION}}`, `{{STACK}}`, `{{ESTRUCTURA}
 - **Mayúsculas:** en Windows y macOS, renombrá en dos pasos (`git mv docs/MEMORY.md docs/tmp.md` y `git mv docs/tmp.md docs/memory.md`), porque el sistema de archivos no distingue el cambio.
 - **Arnés existente:** los comandos, agentes y skills que ya haya en `.claude/`, `.opencode/` u otra carpeta se quedan donde están. Si alguno cumple la misma función que uno nuevo, mostralo en la propuesta.
 - **Comandos ya existentes con el mismo nombre:** comparalos y proponé el cambio; no los pises.
-- **Sin Git:** no generes la sección `## Git` en `AGENTS.md` ni propongas rama, commit o Pull Request en el Paso 6. Documentá la limitación con una nota breve en la sección `## Contexto` del `AGENTS.md` generado, por ejemplo: "Git: no inicializado en este repo; no hay ramas, commits ni PR hasta que se inicialice (Paso 1 de `SKILL.md`)."
-- **Sin rama de integración:** quitá la promoción entre ramas y usá la principal como base de los PR.
+- **Sin Git:** no generes la sección `## Git` en `AGENTS.md` ni propongas rama, commit o Pull Request en el Paso 6. Documentá la limitación con una nota breve en la sección `## Contexto` del `AGENTS.md` generado, por ejemplo: "Git: no inicializado en este repo; no hay ramas, commits ni PR hasta que se inicialice (Paso 1 de `SKILL.md`)." Quitá también la excepción de `docs/todo.md` de `docs/constitution.md` y `.agents/roles/implementer.md`: sin Git no hay commits ni push.
+- **Sin rama de integración:** quitá la promoción entre ramas y usá la principal como base de los PR. Quitá también la excepción de `docs/todo.md` de todos los archivos generados que la incluyen (`AGENTS.md`, `docs/constitution.md` y `.agents/roles/implementer.md`): habilitaría commits directos a la principal.
 - **Sin specs de muestra ni carpetas de código vacías.** Ensucian el repo y confunden a los agentes.
 
 ### Raíz limpia

@@ -34,6 +34,8 @@ Después, el ciclo de trabajo es:
 
 `/sdd-spec` → `/sdd-clarify` → `/sdd-plan` → `/sdd-tasks` → `/sdd-implement` → `/sdd-validate` → `/sdd-retro` → PR
 
+Antes de empezar, cada pedido se clasifica. Los ajustes simples, que no cambian el comportamiento esperado, van por un ciclo corto sin spec: `/sdd-fix`.
+
 La spec, el plan y las tareas necesitan aprobación humana. Validar no autoriza merge ni deploy.
 
 ## Estructura
