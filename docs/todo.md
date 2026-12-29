@@ -3,9 +3,9 @@
 Ideas y deuda técnica. No implementar nada de acá de forma espontánea: toda funcionalidad pasa por `/sdd-spec`. Lo que se resuelve o pasa a spec se elimina.
 
 ## Futuras funcionalidades
-- Integrar `/sdd-retro` dentro del mismo flujo y rama `feat/NNN-nombre` de la spec en curso (antes de cerrar el PR de la funcionalidad), para resolver cada spec en un único Pull Request hacia `develop` en lugar de dos PRs separados (`feat/...` + `chore/retro-...`).
 
 ## Deuda técnica
+- Fijar en el paso 5 de `sdd-retro` el mensaje de commit `docs: retro NNN-nombre`, para que al revalidar `reviewer` pueda identificar y excluir los commits de la retro (sugerencia de la validación de la 006).
 
 ## Bugs menores
 
