@@ -27,7 +27,7 @@ Salvo que se indique otra cosa, cada requisito rige para la plantilla en `skills
 - RF-2: CUANDO el pedido esté clasificado, `AGENTS.md` DEBE indicar que se explique el motivo en una línea y no se empiece ningún camino hasta que el usuario confirme; el silencio no es confirmación.
 - RF-3: CUANDO la clasificación como ajuste simple y su propuesta se presenten en el mismo mensaje, `AGENTS.md` DEBE indicar que una sola respuesta del usuario puede confirmar las dos.
 - RF-4: `AGENTS.md` DEBE indicar, junto a la clasificación, el archivo que se sigue en cada camino aunque el usuario no haya escrito el comando: `.agents/commands/sdd-fix.md`, leído antes de redactar la propuesta, o `.agents/commands/sdd-spec.md`.
-- RF-5: `AGENTS.md` DEBE definir el ajuste simple como el que no cambia el comportamiento esperado: textos, estilos, documentación, o un bug con causa clara y alcance acotado.
+- RF-5: `AGENTS.md` DEBE definir el ajuste simple como el que no cambia el comportamiento esperado: textos, estilos, documentación, refactor, configuración, o un bug con causa clara y alcance acotado.
 - RF-6: `AGENTS.md` DEBE reservar el SDD completo para comportamiento nuevo, contratos de API, esquemas de datos, seguridad, dependencias nuevas o requisitos ambiguos, y para los casos de duda, sin decidir solo por la cantidad de líneas.
 - RF-7: `AGENTS.md` DEBE excluir de la clasificación las consultas y pedidos de solo lectura, las anotaciones en `docs/todo.md`, los comandos `/sdd-*` invocados por el usuario y el trabajo de una spec en curso.
 - RF-8: La regla de clasificación DEBE estar fuera de la sección `## Git` de `AGENTS.md`, para que siga vigente en repositorios sin Git.
@@ -40,7 +40,7 @@ Salvo que se indique otra cosa, cada requisito rige para la plantilla en `skills
 - RF-12: `commands/sdd-fix.md` DEBE definir, como único lugar del núcleo, que un ajuste "toca código" si cambia código, estilos, tests, configuración o instrucciones que ejecuta una IA (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, skills y `docs/constitution.md`). No lo toca si solo cambia el resto de la documentación, o la redacción de un texto, visible o interno, sin alterar comportamiento ni instrucciones.
 - RF-13: CUANDO el ajuste corrija un bug, `commands/sdd-fix.md` DEBE exigir un test que lo reproduzca y falle antes de la corrección.
 - RF-14: CUANDO el ajuste toque código sin corregir un bug (estilos, refactor, configuración), `commands/sdd-fix.md` DEBE exigir la suite en verde también antes del cambio, sin pedir un test nuevo que falle.
-- RF-15: CUANDO el cambio esté hecho, `commands/sdd-fix.md` DEBE exigir la suite completa en verde antes del commit.
+- RF-15: CUANDO el cambio esté hecho, `commands/sdd-fix.md` DEBE exigir la suite completa en verde antes del commit, salvo en el commit de avance de CE-12.
 - RF-16: Solo CUANDO el ajuste toque código, `commands/sdd-fix.md` DEBE exigir un `VEREDICTO: APROBADO` de `reviewer` posterior al último cambio de código, antes de dar el ajuste por listo o de continuar con un PR abierto; en los demás casos alcanza con la revisión del usuario.
 - RF-17: `commands/sdd-fix.md` DEBE indicar que el texto completo de la propuesta aprobada se incluya en cada encargo a `implementer` y a `reviewer`, y en la descripción del PR.
 - RF-18: CUANDO el ajuste esté listo, `commands/sdd-fix.md` DEBE indicar que el push y el PR hacia la rama de integración se hagan solo con la confirmación explícita del usuario.
@@ -59,7 +59,7 @@ Salvo que se indique otra cosa, cada requisito rige para la plantilla en `skills
 ### Reglas generales
 
 - RF-27: El principio 1 de `docs/constitution.md` y el guardarraíl de `AGENTS.md` sobre código sin spec DEBEN admitir como única excepción el ajuste simple con propuesta aprobada.
-- RF-28: El principio 4 de `docs/constitution.md` y el guardarraíl "SIEMPRE: test antes que código" de `AGENTS.md` DEBEN exigir el test que falla primero para comportamiento nuevo y bugs, y admitir los tests existentes en verde antes y después cuando el comportamiento no cambia.
+- RF-28: El principio 4 de `docs/constitution.md` y el guardarraíl "SIEMPRE: test antes que código" de `AGENTS.md` DEBEN exigir el test que falla primero para comportamiento nuevo y bugs, admitir los tests existentes en verde antes y después cuando se toca código sin cambiar el comportamiento, y conformarse con la verificación final cuando no se toca código.
 - RF-29: El principio 6 de `docs/constitution.md` y la sección Git de `AGENTS.md` DEBEN limitar los commits en 2 niveles al SDD completo e indicar para el ajuste simple el prefijo de su rama, `fix: ...` o `chore: ...`, sin `task:` ni `feat: cumple RF-x`.
 - RF-30: La sección Git de `AGENTS.md` DEBE definir las ramas de trabajo como `feat/NNN-nombre` (SDD completo), `fix/...` (bugs) y `chore/...` (demás ajustes simples).
 - RF-31: La sección Git de `AGENTS.md` DEBE indicar que los PR se integran con merge commit, en lugar de squash, para conservar los commits por tarea y por requisito.
@@ -72,6 +72,16 @@ Salvo que se indique otra cosa, cada requisito rige para la plantilla en `skills
 ### Documentación de este repositorio
 
 - RF-37: `README.md` y `CLAUDE.md` DEBEN mencionar, junto al flujo completo, que los ajustes simples van por `/sdd-fix`.
+
+### Enmienda tras la T5
+
+- RF-38: CUANDO el ajuste no toque código, `commands/sdd-fix.md` DEBE indicar que alcanza con la verificación final, sin comprobar la suite antes del cambio.
+- RF-39: La sección Git de `AGENTS.md` DEBE indicar que los cambios de `/sdd-constitution` y las anotaciones sueltas en `docs/todo.md` que no vayan directo a la rama de integración van por una rama `chore/...` y PR, con commits `chore: ...`.
+- RF-40: CUANDO se vayan a tocar `docs/todo.md` o `docs/memory.md`, `commands/sdd-fix.md` DEBE exigir que se nombren en la propuesta o, si surgen después, que se sumen a ella con el OK del usuario.
+- RF-41: DONDE el repositorio tenga Git, `commands/sdd-fix.md` DEBE indicar que `reviewer` audite el diff de la rama del ajuste contra la rama de integración.
+- RF-42: DONDE el repositorio no tenga Git, la regla de fusión "Sin Git" de `skills/agent-harness/SKILL.md` DEBE indicar que se quite la excepción de `docs/todo.md` de `docs/constitution.md` y de `.agents/roles/implementer.md`.
+- RF-43: El principio 4 de `docs/constitution.md` y el guardarraíl "SIEMPRE" de `AGENTS.md` DEBEN admitir la suite en rojo solo en una rama que se conserva sin integrar, para no contradecir a CE-12.
+- RF-44: `roles/implementer.md` DEBE limitar la rama `feat/NNN-nombre` al SDD completo y remitir los demás cambios a la rama que indica la sección Git de `AGENTS.md`.
 
 ## Requisitos no funcionales
 
@@ -95,12 +105,18 @@ Salvo que se indique otra cosa, cada requisito rige para la plantilla en `skills
 - CE-9: SI la auditoría termina en `VEREDICTO: CAMBIOS NECESARIOS`, ENTONCES `commands/sdd-fix.md` DEBE indicar que se corrija dentro de la propuesta aprobada y se audite de nuevo.
 - CE-10: SI el repositorio no tiene suite automatizada, ENTONCES `commands/sdd-fix.md` DEBE pedir, en lugar del test y la suite, una comprobación reproducible definida en la propuesta, que falle antes del cambio si corrige un bug y pase después en todos los casos.
 - CE-11: SI `reviewer` no puede ejecutar esa comprobación, ENTONCES `roles/reviewer.md` DEBE indicar que lo informe y la contraste leyendo los archivos.
+- CE-12: SI el ajuste pasa a spec, su rama se conserva y tiene cambios del ajuste sin commitear, ENTONCES `commands/sdd-fix.md` DEBE indicar que, con el OK del usuario, se haga en ella un commit de avance antes de crear `feat/NNN-nombre`, aunque la suite no esté en verde, porque esa rama no se integra.
+- CE-13: SI la rama del ajuste se descarta, ENTONCES `commands/sdd-fix.md` DEBE exigir el OK explícito del usuario para borrarla con sus cambios.
+- CE-14: SI el ajuste sigue con un alcance menor, ENTONCES `commands/sdd-fix.md` DEBE indicar que lo ya hecho que sobra se quite solo con el OK del usuario.
+- CE-15: SI se frenó antes de crear la rama y de modificar archivos, ENTONCES `commands/sdd-fix.md` DEBE indicar que no hay nada que guardar ni descartar y se siga con el camino elegido.
 
 ## Fuera de alcance
 
 - Migrar repositorios ya inicializados con una versión anterior de la skill.
 - El comando `/sdd-resume` y la detección o migración de bitácora.
 - Fijar el mensaje de commit de la retro.
+- Registrar qué ramas se conservaron sin integrar y detectar cambios previos en repositorios sin Git.
+- Evitar que un commit de `docs/todo.md` sin push frene `/sdd-fix` (CE-5).
 - Configurar protecciones de rama o el método de merge en GitHub.
 - Reescribir el historial de Git, las specs anteriores o las entradas históricas de `docs/memory.md`.
 

@@ -10,16 +10,16 @@ La regla de clasificar vive en `AGENTS.md`, que se lee siempre; el procedimiento
 
 | Archivo (plantilla / copia) | Acción | Cubre |
 |---|---|---|
-| `commands/sdd-fix.md` / `.agents/commands/sdd-fix.md` | crear | RF-9 a RF-21, RNF-5, CE-2 a CE-10 |
+| `commands/sdd-fix.md` / `.agents/commands/sdd-fix.md` | crear | RF-9 a RF-21, RF-38, RF-40, RF-41, RNF-5, CE-2 a CE-10, CE-12 a CE-15 |
 | `.claude/commands/sdd-fix.md`, `.opencode/commands/sdd-fix.md`, `.gemini/commands/sdd-fix.toml` (sin plantilla propia: salen de las existentes) | crear | RF-9 |
-| `AGENTS.template.md` / `AGENTS.md` | editar | RF-1 a RF-8, RF-27 a RF-33, RNF-2, RNF-5, CE-1 |
-| `docs/constitution.md` / `docs/constitution.md` | editar | RF-27 a RF-29, RF-33, RF-35, RNF-4 |
+| `AGENTS.template.md` / `AGENTS.md` | editar | RF-1 a RF-8, RF-27 a RF-33, RF-39, RF-43, RNF-2, RNF-5, CE-1 |
+| `docs/constitution.md` / `docs/constitution.md` | editar | RF-27 a RF-29, RF-33, RF-35, RF-43, RNF-4 |
 | `roles/coordinator.md` / `.agents/roles/coordinator.md` | editar | RF-22, RF-23 |
-| `roles/implementer.md` / `.agents/roles/implementer.md` | editar | RF-24, RF-33 |
+| `roles/implementer.md` / `.agents/roles/implementer.md` | editar | RF-24, RF-33, RF-44 |
 | `roles/reviewer.md` / `.agents/roles/reviewer.md` | editar | RF-25, CE-11 |
 | `commands/sdd-plan.md` / `.agents/commands/sdd-plan.md` | editar | RF-26 |
 | `docs/todo.md` / `docs/todo.md` | editar encabezado | RF-36 |
-| `skills/agent-harness/SKILL.md` (sin copia) | editar | RF-34 |
+| `skills/agent-harness/SKILL.md` (sin copia) | editar | RF-34, RF-42 |
 | `README.md` y `CLAUDE.md` (raíz, sin plantilla) | editar | RF-37 |
 
 RNF-1, RNF-3 y RNF-6 alcanzan a todos. No cambian los demás comandos, `roles/planner.md`, el método ni las referencias por herramienta: nombran los comandos de forma genérica o solo rigen para el SDD completo.
@@ -39,23 +39,25 @@ Un ajuste **toca código** si cambia código, estilos, tests, configuración o i
 
 En cualquier paso, si el ajuste excede la propuesta aprobada o cumple un criterio de SDD completo de `AGENTS.md`, aunque el usuario haya invocado `/sdd-fix`, frená sin descartar lo hecho y proponé pasarlo a `/sdd-spec`:
 
-- Si el usuario insiste con el ajuste simple, continuá solo con una propuesta de alcance menor, aprobada, en la que ningún criterio aplique.
-- Si pasa a spec con la rama ya creada, preguntale si esa rama se conserva sin integrar o se descarta, antes de crear `feat/NNN-nombre`.
+- Si el usuario insiste con el ajuste simple, continuá solo con una propuesta de alcance menor, aprobada, en la que ningún criterio aplique. Lo ya hecho que sobra se quita solo con su OK.
+- Si pasa a spec con la rama ya creada, preguntale si esa rama se conserva sin integrar o se descarta, antes de crear `feat/NNN-nombre`. Si se conserva y tiene cambios del ajuste sin commitear, con su OK hacé en ella un commit de avance, aunque la suite no esté en verde: esa rama no se integra. Si se descarta, borrala con sus cambios solo con su OK explícito.
+- Si frenaste antes de crear la rama y de modificar archivos, no hay nada que guardar ni descartar: seguí con el camino elegido.
 
 Si el repositorio no tiene Git, omití rama, commit, push y PR, y mantené el resto; `reviewer` audita los archivos nombrados en la propuesta.
 
-1. Presentá en la conversación una propuesta breve: qué cambia, en qué archivos y cómo se verifica. No crees la rama ni modifiques archivos hasta que el usuario la apruebe. Incluí su texto completo en cada encargo a `implementer` y a `reviewer`, y en la descripción del PR.
+1. Presentá en la conversación una propuesta breve: qué cambia, en qué archivos y cómo se verifica. Si se van a tocar `docs/todo.md` o `docs/memory.md`, nombralos ahí; si surgen después, sumalos con el OK del usuario. No crees la rama ni modifiques archivos hasta que el usuario la apruebe. Incluí su texto completo en cada encargo a `implementer` y a `reviewer`, y en la descripción del PR.
 2. Antes de ramificar, si hay remoto, corré `git fetch` y compará `{{RAMA_INTEGRACION}}` con `origin/{{RAMA_INTEGRACION}}`. Si no coinciden (atrasada, adelantada o divergente) o no podés comprobarlo, avisá y frená.
 3. Los cambios previos del usuario sin commitear quedan intactos y fuera de los commits del ajuste. Si están en un archivo que necesitás modificar o impiden crear la rama, frená y consultá, sin usar `git stash` por tu cuenta.
 4. Creá una rama nueva desde `{{RAMA_INTEGRACION}}`: `fix/...` si corrige un bug, `chore/...` en los demás casos.
 5. Prepará la verificación antes de cambiar nada. Suite: `{{CMD_TESTS}}`.
    - Si corrige un bug, escribí un test que lo reproduzca y comprobá que falla.
    - Si toca código sin corregir un bug (estilos, refactor, configuración), comprobá que la suite está en verde; no hace falta un test nuevo que falle.
+   - Si no toca código, alcanza con la verificación final del paso 7.
    - Si la suite ya está en rojo por un motivo ajeno al ajuste, frená y consultá.
    - Si no hay suite automatizada, usá en lugar del test y la suite una comprobación reproducible definida en la propuesta: falla antes del cambio si corrige un bug, y pasa después en todos los casos.
 6. Hacé solo el cambio aprobado. Del contexto, actualizá en la misma rama únicamente lo que corresponda: eliminá de `docs/todo.md` el ítem resuelto y registrá en `docs/memory.md` una decisión o un aprendizaje, solo si los hay.
 7. Corré la suite completa y, con todo en verde, commiteá nombrando los archivos uno por uno.
-8. Solo si toca código, pedí la auditoría de `reviewer`: hace falta un `VEREDICTO: APROBADO` posterior al último cambio de código antes de dar el ajuste por listo o de continuar con un PR abierto. Si el veredicto es `VEREDICTO: CAMBIOS NECESARIOS`, corregí dentro de la propuesta aprobada y auditá de nuevo. En los demás casos alcanza con la revisión del usuario.
+8. Solo si toca código, pedí la auditoría de `reviewer`: hace falta un `VEREDICTO: APROBADO` posterior al último cambio de código antes de dar el ajuste por listo o de continuar con un PR abierto. `reviewer` audita `git diff {{RAMA_INTEGRACION}}...HEAD`. Si el veredicto es `VEREDICTO: CAMBIOS NECESARIOS`, corregí dentro de la propuesta aprobada y auditá de nuevo. En los demás casos alcanza con la revisión del usuario.
 9. Con el ajuste listo, hacé el push y abrí el PR hacia `{{RAMA_INTEGRACION}}` solo con la confirmación explícita del usuario.
 
 Ninguna aprobación, validación ni auditoría autoriza merge ni deploy.
@@ -111,7 +113,7 @@ Sección nueva entre `## Contexto` y `## Flujo SDD`, seguida de una línea en bl
 ```markdown
 ## Clasificar antes de empezar
 - Todo pedido de cambio se clasifica como ajuste simple o SDD completo. Explicá el motivo en una línea y no empieces hasta que el usuario confirme; el silencio no es confirmación. Si prefiere SDD completo, seguilo sin discutirlo.
-- Ajuste simple: no cambia el comportamiento esperado (textos, estilos, documentación, o un bug con causa clara y alcance acotado). Seguí `.agents/commands/sdd-fix.md`, leído antes de redactar la propuesta; si la presentás en el mismo mensaje que la clasificación, una sola respuesta puede confirmar las dos.
+- Ajuste simple: no cambia el comportamiento esperado (textos, estilos, documentación, refactor, configuración, o un bug con causa clara y alcance acotado). Seguí `.agents/commands/sdd-fix.md`, leído antes de redactar la propuesta; si la presentás en el mismo mensaje que la clasificación, una sola respuesta puede confirmar las dos.
 - SDD completo: comportamiento nuevo, contratos de API, esquemas de datos, seguridad, dependencias nuevas, requisitos ambiguos o cualquier duda; no decidas solo por la cantidad de líneas. Seguí `.agents/commands/sdd-spec.md`.
 - No se clasifican: las consultas y pedidos de solo lectura, las anotaciones en `docs/todo.md`, los comandos `/sdd-*` invocados por el usuario ni el trabajo de una spec en curso.
 ```
@@ -121,14 +123,14 @@ Sección Git: la primera viñeta no cambia; las otras tres se reemplazan por est
 ```markdown
 - Prohibido commit, push o merge directo a esas ramas: todo entra por PR aprobado y con merge commit, para conservar los commits por tarea y por requisito. Única excepción: un commit que solo toque `docs/todo.md` va directo a `{{RAMA_INTEGRACION}}`, con el commit y el push hechos cada uno a pedido explícito del usuario.
 - SDD completo: rama `feat/NNN-nombre` y commits en 2 niveles, `task: ...` por tarea y `feat: cumple RF-x` al completar un requisito.
-- Ajuste simple: rama `fix/...` (bugs) o `chore/...` (los demás), con commits que usan el prefijo de su rama, `fix: ...` o `chore: ...`, sin `task:` ni `feat: cumple RF-x`.
+- Ajuste simple: rama `fix/...` (bugs) o `chore/...` (los demás), con commits que usan el prefijo de su rama, `fix: ...` o `chore: ...`, sin `task:` ni `feat: cumple RF-x`. También van por `chore/...` y PR, con commits `chore: ...`, los cambios de `/sdd-constitution` y las anotaciones sueltas en `docs/todo.md` que no vayan directo a la rama de integración.
 - En SDD completo, validar habilita la retro, y el PR se abre después de ella. En los dos caminos, ninguna aprobación, validación ni auditoría autoriza merge ni deploy.
 ```
 
 Guardarraíles, primera y tercera viñeta:
 
 ```markdown
-- SIEMPRE: test que falla primero para comportamiento nuevo y bugs; si el comportamiento no cambia, tests existentes en verde antes y después. La suite completa termina en verde.
+- SIEMPRE: test que falla primero para comportamiento nuevo y bugs; si se toca código sin cambiar el comportamiento, tests existentes en verde antes y después; si no se toca código, alcanza con la verificación final. La suite completa termina en verde, salvo en una rama que se conserva sin integrar.
 - PROHIBIDO: código sin spec aprobada, salvo un ajuste simple con propuesta aprobada; secretos, tokens o credenciales.
 ```
 
@@ -140,7 +142,7 @@ Principios 1, 4 y 5, idénticos en ambos salvo marcadores:
 
 ```markdown
 1. **La spec manda:** no hay código sin spec aprobada; la única excepción es un ajuste simple con propuesta aprobada. Ante dudas o contradicciones, la IA frena y pregunta.
-4. **TDD estricto:** para comportamiento nuevo y bugs, primero un test que falla, después el código mínimo. Si el comportamiento no cambia, alcanzan los tests existentes en verde antes y después. No se aceptan tests rotos.
+4. **TDD estricto:** para comportamiento nuevo y bugs, primero un test que falla, después el código mínimo. Si se toca código sin cambiar el comportamiento, alcanzan los tests existentes en verde antes y después; si no se toca código, alcanza con la verificación final. No se aceptan tests rotos, salvo en una rama que se conserva sin integrar.
 5. **Ramas protegidas:** nada entra directo a `{{RAMA_PRINCIPAL}}` ni a `{{RAMA_INTEGRACION}}`; todo pasa por un PR aprobado por el usuario. Única excepción: un commit que solo toque `docs/todo.md` va directo a `{{RAMA_INTEGRACION}}`, con el commit y el push hechos cada uno a pedido explícito del usuario.
 ```
 
@@ -178,7 +180,7 @@ Primera viñeta nueva, y reemplazo de la viñeta de la rama:
 
 ```markdown
 - En un ajuste simple, seguí la propuesta aprobada y `.agents/commands/sdd-fix.md`, incluidas sus reglas de tests, en la rama `fix/...` o `chore/...`, en lugar de la spec, el plan, las tareas y la rama `feat/NNN-nombre`.
-- Trabajá en `feat/NNN-nombre`. Nunca commitees en `{{RAMA_INTEGRACION}}` ni en `{{RAMA_PRINCIPAL}}`. Única excepción: un commit que solo toque `docs/todo.md` va directo a `{{RAMA_INTEGRACION}}`, con el commit y el push hechos cada uno a pedido explícito del usuario.
+- En SDD completo, trabajá en `feat/NNN-nombre`; los demás cambios van en la rama que indica la sección Git de `AGENTS.md`. Nunca commitees en `{{RAMA_INTEGRACION}}` ni en `{{RAMA_PRINCIPAL}}`. Única excepción: un commit que solo toque `docs/todo.md` va directo a `{{RAMA_INTEGRACION}}`, con el commit y el push hechos cada uno a pedido explícito del usuario.
 ```
 
 ### `roles/reviewer.md` (idéntico en ambos)
@@ -211,6 +213,12 @@ El ítem que originó esta spec lo elimina la retro, no la implementación.
 - **Sin rama de integración:** quitá la promoción entre ramas y usá la principal como base de los PR. Quitá también la excepción de `docs/todo.md` de todos los archivos generados que la incluyen (`AGENTS.md`, `docs/constitution.md` y `.agents/roles/implementer.md`): habilitaría commits directos a la principal.
 ```
 
+En la regla "Sin Git", oración nueva al final:
+
+```markdown
+Quitá también la excepción de `docs/todo.md` de `docs/constitution.md` y `.agents/roles/implementer.md`: sin Git no hay commits ni push.
+```
+
 ### `README.md` y `CLAUDE.md`
 
 `README.md`, párrafo nuevo después de la línea del ciclo:
@@ -225,6 +233,16 @@ Antes de empezar, cada pedido se clasifica. Los ajustes simples, que no cambian 
 Every change request is classified first: simple adjustments, which don't change expected behavior, take a short path through `/sdd-fix`, with no `specs/` folder.
 ```
 
+### Enmienda tras la T5
+
+Motivo: al seguir `/sdd-fix` de punta a punta aparecieron casos sin respuesta y reglas que no coincidían entre archivos. Los textos de arriba ya son los finales; la T6 aplica estos cambios sobre lo implementado, sin sumar líneas a `AGENTS.md`:
+
+- **Ajuste que crece (CE-12 a CE-15, RF-15, RF-43):** qué se hace con lo ya hecho. El commit de avance puede quedar en rojo, y el principio 4 y el guardarraíl lo admiten solo en una rama que no se integra.
+- **Ramas (RF-39, RF-44):** `implementer` deja de estar atado a `feat/NNN-nombre` fuera del SDD completo; `chore/...` y PR para `/sdd-constitution` y las anotaciones sueltas en `docs/todo.md`. "Sueltas" deja afuera las que se hacen dentro de la rama de una spec o de un ajuste.
+- **Suite previa (RF-28, RF-38):** solo se exige si se toca código.
+- **Lista de ajustes simples (RF-5):** suma refactor y configuración.
+- **Propuesta, auditoría y repositorios sin Git (RF-40 a RF-42).**
+
 ## Datos y contratos
 
 No hay datos ni esquemas. La primera frase de `sdd-fix.md` es la descripción que copian los adaptadores: no lleva `:` ni comillas, para no romper YAML ni TOML.
@@ -233,7 +251,7 @@ No hay datos ni esquemas. La primera frase de `sdd-fix.md` es la descripción qu
 
 Un único bloque para Windows PowerShell 5.1, desde la raíz. Cada fallo nombra el requisito y el archivo. Se corre antes de cada tarea (sus requisitos deben aparecer como fallo) y después (ya no deben aparecer). Al terminar todas, imprime `007 OK`. Un archivo que no existe cuenta como fallo. Los patrones usan `.` en lugar de tildes para no depender de la codificación.
 
-**Punto de partida:** corrido antes de implementar, da 125 fallos: todos los requisitos nuevos y RNF-1 solo en `sdd-fix.md`, que todavía no existe. Las demás comprobaciones de conservación pasan.
+**Punto de partida:** corrido antes de implementar, da 125 fallos: todos los requisitos nuevos y RNF-1 solo en `sdd-fix.md`, que todavía no existe. Las demás comprobaciones de conservación pasan. Con la enmienda, antes de la T6 da 29 fallos.
 
 ```powershell
 $n = 'skills/agent-harness/assets/nucleo'
@@ -267,7 +285,7 @@ Probar 'RF-2' $age ($cla + 'Explic. el motivo en una l.nea y no empieces hasta q
 Probar 'RF-3' $age ($cla + 'en el mismo mensaje que la clasificaci.n, una sola respuesta puede confirmar las dos')
 Probar 'RF-4 (fix)' $age ($cla + 'Segu. `\.agents/commands/sdd-fix\.md`, le.do antes de redactar la propuesta')
 Probar 'RF-4 (spec)' $age ($cla + 'Segu. `\.agents/commands/sdd-spec\.md`')
-Probar 'RF-5' $age ($cla + 'Ajuste simple: no cambia el comportamiento esperado \(textos, estilos, documentaci.n, o un bug con causa clara y alcance acotado\)')
+Probar 'RF-5' $age ($cla + 'Ajuste simple: no cambia el comportamiento esperado \(textos, estilos, documentaci.n, refactor, configuraci.n, o un bug con causa clara y alcance acotado\)')
 Probar 'RF-6' $age ($cla + 'SDD completo: comportamiento nuevo, contratos de API, esquemas de datos, seguridad, dependencias nuevas, requisitos ambiguos o cualquier duda; no decidas solo por la cantidad de l.neas')
 Probar 'RF-7' $age ($cla + 'No se clasifican: las consultas y pedidos de solo lectura, las anotaciones en `docs/todo\.md`, los comandos `/sdd-\*` invocados por el usuario ni el trabajo de una spec en curso')
 Probar 'RF-8' $age '(?s)\n## Clasificar antes de empezar\n.*\n## Flujo SDD\n.*\n## Git\n'
@@ -308,8 +326,8 @@ Probar 'RF-26' $pla 'ninguna tiene commits sin mergear, salvo las que el usuario
 
 Probar 'RF-27' $con '(?m)^1\. .*sin spec aprobada; la .nica excepci.n es un ajuste simple con propuesta aprobada'
 Probar 'RF-27' $age 'PROHIBIDO: c.digo sin spec aprobada, salvo un ajuste simple con propuesta aprobada'
-Probar 'RF-28' $con '(?m)^4\. .*para comportamiento nuevo y bugs, primero un test que falla.*Si el comportamiento no cambia, alcanzan los tests existentes en verde antes y despu.s'
-Probar 'RF-28' $age 'SIEMPRE: test que falla primero para comportamiento nuevo y bugs; si el comportamiento no cambia, tests existentes en verde antes y despu.s'
+Probar 'RF-28' $con '(?m)^4\. .*para comportamiento nuevo y bugs, primero un test que falla.*Si se toca c.digo sin cambiar el comportamiento, alcanzan los tests existentes en verde antes y despu.s; si no se toca c.digo, alcanza con la verificaci.n final'
+Probar 'RF-28' $age 'SIEMPRE: test que falla primero para comportamiento nuevo y bugs; si se toca c.digo sin cambiar el comportamiento, tests existentes en verde antes y despu.s; si no se toca c.digo, alcanza con la verificaci.n final'
 Probar 'RF-29' $con '(?m)^6\. .*en SDD completo, `task:` por tarea.*El ajuste simple usa el prefijo de su rama, `fix: \.\.\.` o `chore: \.\.\.`, sin `task:` ni `feat: cumple RF-x`'
 Probar 'RF-29 y RF-30 (SDD)' $age ($git + 'SDD completo: rama `feat/NNN-nombre` y commits en 2 niveles')
 Probar 'RF-29 y RF-30 (ajuste)' $age ($git + 'Ajuste simple: rama `fix/\.\.\.` \(bugs\) o `chore/\.\.\.` \(los dem.s\), con commits que usan el prefijo de su rama, `fix: \.\.\.` o `chore: \.\.\.`, sin `task:` ni `feat: cumple RF-x`')
@@ -327,6 +345,20 @@ Probar 'RF-37' 'README.md' 'Los ajustes simples, .*van por un ciclo corto sin sp
 Probar 'RF-37' 'CLAUDE.md' 'simple adjustments, .*take a short path through `/sdd-fix`'
 Probar 'RNF-5' $fix 'Ninguna aprobaci.n, validaci.n ni auditor.a autoriza merge ni deploy'
 Probar 'RNF-5' $age ($git + 'En los dos caminos, ninguna aprobaci.n, validaci.n ni auditor.a autoriza merge ni deploy')
+
+# Enmienda tras la T5 (junto con RF-5 y RF-28, que cambiaron de texto)
+Probar 'RF-38' $fix 'Si no toca c.digo, alcanza con la verificaci.n final del paso 7'
+Probar 'RF-39' $age ($git + 'Tambi.n van por `chore/\.\.\.` y PR, con commits `chore: \.\.\.`, los cambios de `/sdd-constitution` y las anotaciones sueltas en `docs/todo\.md` que no vayan directo a la rama de integraci.n')
+Probar 'RF-40' $fix 'Si se van a tocar `docs/todo\.md` o `docs/memory\.md`, nombralos ah.; si surgen despu.s, sumalos con el OK del usuario'
+Probar 'RF-41' $fix '`reviewer` audita `git diff [^`]+\.\.\.HEAD`'
+Probar 'RF-42' $ski 'Sin Git:\*\*.*Quit. tambi.n la excepci.n de `docs/todo\.md` de `docs/constitution\.md` y `\.agents/roles/implementer\.md`'
+Probar 'RF-43' $con '(?m)^4\. .*No se aceptan tests rotos, salvo en una rama que se conserva sin integrar'
+Probar 'RF-43' $age 'La suite completa termina en verde, salvo en una rama que se conserva sin integrar'
+Probar 'RF-44' $imp 'En SDD completo, trabaj. en `feat/NNN-nombre`; los dem.s cambios van en la rama que indica la secci.n Git de `AGENTS\.md`\. Nunca commitees en `[^`]+` ni en `[^`]+`\. .nica excepci.n:'
+Probar 'CE-12' $fix 'Si se conserva y tiene cambios del ajuste sin commitear, con su OK hac. en ella un commit de avance, aunque la suite no est. en verde: esa rama no se integra'
+Probar 'CE-13' $fix 'Si se descarta, borrala con sus cambios solo con su OK expl.cito'
+Probar 'CE-14' $fix 'Lo ya hecho que sobra se quita solo con su OK'
+Probar 'CE-15' $fix 'Si frenaste antes de crear la rama y de modificar archivos, no hay nada que guardar ni descartar: segu. con el camino elegido'
 
 # RF-9: cada adaptador es exactamente lo que genera su plantilla
 $adaptadores = @{
